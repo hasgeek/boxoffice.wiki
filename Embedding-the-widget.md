@@ -18,7 +18,7 @@ Then add this init code in your page. (This assumes you have jQuery version 2.2 
     timeout: 8000,
     retries: 5,
     retryInterval: 8000,
-    success: function(data) {
+    success: function (data) {
       var boxofficeScript = document.createElement('script');
       boxofficeScript.innerHTML = data.script;
       document.getElementsByTagName('body')[0].appendChild(boxofficeScript);
@@ -28,21 +28,19 @@ Then add this init code in your page. (This assumes you have jQuery version 2.2 
         paymentDesc: '' // Description for payments widget
       });
     },
-    error: function(response) {
+    error: function (response) {
       var ajaxLoad = this;
       ajaxLoad.retries -= 1;
       var errorMsg;
       if (response.readyState === 4) {
         errorMsg = "Server error, please try again later.";
         $('#boxoffice-widget p').html(errorMsg);
-      }
-      else if (response.readyState === 0) {
+      } else if (response.readyState === 0) {
         if (ajaxLoad.retries < 0) {
           if(!navigator.onLine) {
             errorMsg = "Unable to connect. There is no network!";
             $('#boxoffice-widget p').html(errorMsg);
-          }
-          else {
+          } else {
             errorMsg = "Unable to connect. If you are behind a firewall or using any script blocking extension (like Privacy Badger). Please ensure your browser can load boxoffice.hasgeek.com, api.razorpay.com and checkout.razorpay.com .";
             $('#boxoffice-widget p').html(errorMsg);
           }
