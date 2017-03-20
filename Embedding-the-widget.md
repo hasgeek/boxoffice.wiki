@@ -10,6 +10,8 @@ You can have a loading indicator/placeholder inside the element (which will be r
 Then add this init code in your page. (This assumes you have jQuery version 2.2 or above and font-awesome available).
 
 ```javascript
+
+$(document).ready(function() {
   var boxofficeUrl = "https://boxoffice.hasgeek.com";
 
   $.get({
@@ -52,6 +54,7 @@ Then add this init code in your page. (This assumes you have jQuery version 2.2 
       }
     }
   });
+});
 ```
 
 
