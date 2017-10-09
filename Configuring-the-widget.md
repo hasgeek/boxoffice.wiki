@@ -57,6 +57,32 @@ $(document).ready(function() {
 });
 ```
 
+### Configuring the widget
+
+```javascript
+window.Boxoffice.init({
+        org: 'hasgeek', // Organisation to show
+        itemCollection: 'd386dbcf-1a32-11e7-b315-5d5ee7239cc7', // ItemCollection ID to show
+        paymentDesc: 'HasGeek', // Description for payments widget
+        categories: [
+                    {
+                        'name': 'conference',
+                        'title': 'Standard',
+                        'item_ids': ['68e27823-1a33-11e7-842a-85544f6e9ad9']
+                    },
+                    {
+                        'name': 'premium',
+                        'title': 'Premium',
+                        'item_ids': ['63d94e70-1b3a-11e7-85fb-737e61409825','19e47ba8-1e8e-11e7-8f39-45cbac6935ba']
+                    }
+                ]
+        ]
+      });
+```
+
 
 ### Whitelisting domains
 For security reasons, the server whitelists domains on which the embed is allowed. The whitelist is defined in the settings in `instance/`.
+
+
+
